@@ -1,0 +1,90 @@
+software =
+{
+	version = "0.1.0";
+
+	@@MACHINE@@ = {
+		hardware-compatibility: [ "1.0" ];
+		stable: {
+			copy1: {
+				images: (
+					{
+						filename = "fip-stm32mp257f-ev1-optee-sdcard.bin";
+						sha256 = "$swupdate_get_sha256(fip-stm32mp257f-ev1-optee-sdcard.bin)";
+						type = "raw";
+						device = "/dev/mmcblk0p5";
+					},
+					{
+						filename = "core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.splitted-bootfs.ext4";
+						sha256 = "$swupdate_get_sha256(core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.splitted-bootfs.ext4)";
+						type = "raw";
+						device = "/dev/mmcblk0p8";
+					},
+					{
+						filename = "core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.rootfs.ext4.gz";
+						sha256 = "$swupdate_get_sha256(core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.rootfs.ext4.gz)";
+						compressed = "zlib";
+						type = "raw";
+						device = "/dev/mmcblk0p12";
+					}
+				);
+				bootenv: (
+					{
+						name = "active_index";
+						value = "0";
+						namespace = "fwu";
+					},
+					{
+						name = "previous_active_index";
+						value = "1";
+						namespace = "fwu";
+					},
+					{
+						name = "bank0_state";
+						value = "valid";
+						namespace = "fwu";
+					}
+				);
+			};
+			copy2: {
+				images: (
+					{
+						filename = "fip-stm32mp257f-ev1-optee-sdcard.bin";
+						sha256 = "$swupdate_get_sha256(fip-stm32mp257f-ev1-optee-sdcard.bin)";
+						type = "raw";
+						device = "/dev/mmcblk0p6";
+					},
+					{
+						filename = "core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.splitted-bootfs.ext4";
+						sha256 = "$swupdate_get_sha256(core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.splitted-bootfs.ext4)";
+						type = "raw";
+						device = "/dev/mmcblk0p9";
+					},
+					{
+						filename = "core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.rootfs.ext4.gz";
+						sha256 = "$swupdate_get_sha256(core-image-full-cmdline-@@DISTRO@@-@@MACHINE@@.rootfs.ext4.gz)";
+						compressed = "zlib";
+						type = "raw";
+						device = "/dev/mmcblk0p13";
+					}
+				);
+				bootenv: (
+					{
+						name = "active_index";
+						value = "1";
+						namespace = "fwu";
+					},
+					{
+						name = "previous_active_index";
+						value = "0";
+						namespace = "fwu";
+					},
+					{
+						name = "bank1_state";
+						value = "valid";
+						namespace = "fwu";
+					}
+				);
+			};
+		};
+	};
+};

@@ -1,0 +1,8 @@
+# The FWU metadata selects the bank to boot, update the other one
+if [ "$(fw_printenv -n -m fwu active_index)" = "0" ]; then
+	selection="-e stable,copy2"
+else
+	selection="-e stable,copy1"
+fi
+
+SWUPDATE_ARGS="-v -H @MACHINE@:1.0 ${selection} -f /etc/swupdate.cfg"

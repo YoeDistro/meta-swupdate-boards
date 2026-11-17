@@ -38,8 +38,8 @@ Usage
 
 The layer contains examples on how to use the SWUpdate project. Examples
 on how to deploy a "dual-copy" update strategy with some common boards
-(Beaglebone Black, Raspberry Pi, Sama5d27-som1-ek-sd and Wandboard) are
-provided.
+(Beaglebone Black, Raspberry Pi, Sama5d27-som1-ek-sd, STM32MP257F-EV1 and
+Wandboard) are provided.
 
 Setup your environment accordingly and update `MACHINE` to desired target.
 
@@ -60,6 +60,10 @@ For usage with Raspberry Pi one must add the following to `local.conf`
 Above will enable U-boot which Raspberry Pi does not default to, and
 instead boots straight to Linux. U-boot is required to do the "swapping"
 of partitions in the "dual-copy" layout.
+
+For usage with STMicroelectronics STM32MP the boot bank is selected by
+the FWU metadata, written through a `libubootenv` namespace, which
+requires a version of `libubootenv` and SWUpdate supporting it.
 
 Maintainer
 ----------

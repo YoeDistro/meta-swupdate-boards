@@ -15,5 +15,10 @@ IMAGE_DEPENDS = "core-image-full-cmdline"
 
 # images and files that will be included in the .swu image
 SWUPDATE_IMAGES = "core-image-full-cmdline"
+SWUPDATE_IMAGES:stm32mp25-eval = " \
+    fip/fip-stm32mp257f-ev1-optee-sdcard.bin \
+    core-image-full-cmdline-${DISTRO}-${MACHINE}.splitted-bootfs.ext4 \
+    core-image-full-cmdline-${DISTRO}-${MACHINE}.rootfs.ext4.gz \
+"
 
 SWUPDATE_IMAGES_FSTYPES[core-image-full-cmdline] = ".rootfs.ext4.gz"

@@ -1,0 +1,20 @@
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Subject: [PATCH] arm64: dts: st: add MMC aliases on stm32mp257f-ev1
+
+Add MMC aliases to ensure that the /dev/mmcblk IDs won't change depending
+on the probe order of the MMC drivers.
+
+Upstream-Status: Pending
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+---
+--- a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
++++ b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+@@ -24,6 +24,8 @@
+ 	aliases {
+ 		ethernet0 = &ethernet2;
+ 		ethernet1 = &ethernet1;
++		mmc0 = &sdmmc1;
++		mmc1 = &sdmmc2;
+ 		serial0 = &usart2;
+ 		serial1 = &usart6;
+ 		serial2 = &lpuart1;
